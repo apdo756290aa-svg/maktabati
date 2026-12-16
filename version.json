@@ -1,9 +1,10 @@
 {
-  "versionCode": 27,
-  "versionName": "2.27",
+  "versionCode": 28,
+  "versionName": "2.28",
   "url": "https://apdo756290aa-svg.github.io/maktabati/install.html",
-  "apk": "maktabati-v27.apk",
-  "size": 80236449,
-  "sha256": "557b889fda39b9d657b3c6beefa323c8ee8564b789ae288c27668bc605172b96",
-  "date": "2026-12-17"
+  "apk": "maktabati-v28.apk",
+  "size": 80244302,
+  "sha256": "63cb402bc945ca2f2acd9c3067902ed35ccaa8326667de8427e71afe274c23ba",
+  "date": "2026-12-17",
+  "note": "النسخة دي بمفتاح توقيع جديد: لازم تمسح التطبيق القديم الأول وبعدين تثبّتها"
 }
