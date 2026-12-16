@@ -7,6 +7,7 @@
 <style>
   :root{--gold:#e2b04a;--navy:#0d1117;--panel:#161c26;--line:#2a3340;--fg:#f2ede2;--muted:#9aa3b0}
   *{box-sizing:border-box}
+  [hidden]{display:none !important}
   body{margin:0;background:var(--navy);color:var(--fg);font-family:"Noto Naskh Arabic","Segoe UI",system-ui,sans-serif;
        min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px 18px}
   .card{width:100%;max-width:420px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px 20px 26px;text-align:center}
@@ -21,108 +22,155 @@
        font-size:16px;font-weight:700;cursor:pointer;text-decoration:none;text-align:center}
   #go{background:var(--gold);color:#14161b}
   #go[disabled]{opacity:.55;cursor:default}
-  a.btn{background:var(--gold);color:#14161b;margin-top:4px}
-  [hidden]{display:none !important}
-  .note{color:var(--muted);font-size:11.5px;line-height:1.9;margin:16px 0 0}
-  .meta{color:#5f6875;font-size:10.5px;margin-top:10px;word-break:break-all;font-family:ui-monospace,monospace;direction:ltr}
+  a.btn{background:var(--gold);color:#14161b;margin-top:0}
+  .meta{margin:14px 0 0;color:#5f6874;font-size:11px;line-height:1.7;word-break:break-all}
+  .hint{margin:14px 0 0;color:var(--muted);font-size:12px;line-height:1.8}
 </style>
 </head>
 <body>
 <div class="card">
   <h1>مكتب<span>تي</span></h1>
-  <p class="sub">تطبيق القراءة: ٣٩ كتاب، ترجمة على الجهاز، ويشتغل أوفلاين.</p>
-  <div id="state" class="state">دوس الزرار، وهنجهزلك ملف التطبيق.</div>
+  <p class="sub">تطبيق القراءة بتاعك — النسخة 2.27</p>
+  <div class="state" id="st">دوس الزرار اللي تحت، والتطبيق هينزل على تليفونك.</div>
   <button id="go">نزّل التطبيق</button>
-  <a id="dl" class="btn" hidden>جاهز، دوس تثبيت</a>
-  <p class="note">
-    الملف بيتجمّع على تليفونك من جزئين. لو النت قطع في النص، دوس الزرار تاني من الأول.<br>
-    بعد التنزيل، أندرويد هيسألك تسمح بالتثبيت من المتصفح مرة واحدة.
-  </p>
-  <div class="meta" id="meta"></div>
+  <a class="btn" id="dl" hidden download="maktabati-v27.apk">جاهز، دوس تثبيت</a>
+  <p class="hint">الملف بيتحمّل على أجزاء وبعدين بيتجمّع ويتأكد إنه سليم قبل ما يتعرض للتثبيت.</p>
+  <p class="meta" id="meta"></p>
 </div>
 <script>
 (function(){
   'use strict';
-  var PARTS = ['maktabati-v26.part0', 'maktabati-v26.part1'];
-  var SIZE = 36483286;
-  var SHA  = '85c703ba336d4913317168a33aa43e5d265d84b010fd1e4836b883e105ccc9f2';
-  var stateEl = document.getElementById('state');
-  var go = document.getElementById('go');
-  var dl = document.getElementById('dl');
-  var meta = document.getElementById('meta');
+  var PARTS = ['maktabati-v27.part0','maktabati-v27.part1','maktabati-v27.part2',
+               'maktabati-v27.part3','maktabati-v27.part4','maktabati-v27.part5'];
+  var SIZE  = 80236449;
+  var SHA   = '557b889fda39b9d657b3c6beefa323c8ee8564b789ae288c27668bc605172b96';
+  var st = document.getElementById('st'), go = document.getElementById('go'),
+      dl = document.getElementById('dl'), meta = document.getElementById('meta');
   var busy = false;
 
-  function say(txt, cls){
-    stateEl.textContent = txt;
-    stateEl.className = 'state' + (cls ? ' ' + cls : '');
-    window.__apkState = txt;
-  }
+  function say(t, cls){ st.className = 'state' + (cls ? ' ' + cls : ''); st.textContent = t; }
 
-  function hex(buf){
-    var b = new Uint8Array(buf), s = '';
-    for (var i = 0; i < b.length; i++) s += ('0' + b[i].toString(16)).slice(-2);
-    return s;
-  }
+  /* SHA-256, fed a piece at a time so an 80 MB file never has to sit in one buffer */
+  var K = [0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+           0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+           0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+           0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+           0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+           0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+           0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+           0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+  function Sha(){ this.h=[0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+    this.buf=new Uint8Array(64); this.n=0; this.len=0; }
+  Sha.prototype.block=function(p){
+    var w=new Uint32Array(64), i;
+    for(i=0;i<16;i++) w[i]=(p[i*4]<<24)|(p[i*4+1]<<16)|(p[i*4+2]<<8)|p[i*4+3];
+    for(i=16;i<64;i++){
+      var x=w[i-15], y=w[i-2];
+      var s0=((x>>>7)|(x<<25))^((x>>>18)|(x<<14))^(x>>>3);
+      var s1=((y>>>17)|(y<<15))^((y>>>19)|(y<<13))^(y>>>10);
+      w[i]=(w[i-16]+s0+w[i-7]+s1)|0;
+    }
+    var a=this.h[0],b=this.h[1],c=this.h[2],d=this.h[3],e=this.h[4],f=this.h[5],g=this.h[6],h=this.h[7];
+    for(i=0;i<64;i++){
+      var S1=((e>>>6)|(e<<26))^((e>>>11)|(e<<21))^((e>>>25)|(e<<7));
+      var ch=(e&f)^((~e)&g);
+      var t1=(h+S1+ch+K[i]+w[i])|0;
+      var S0=((a>>>2)|(a<<30))^((a>>>13)|(a<<19))^((a>>>22)|(a<<10));
+      var mj=(a&b)^(a&c)^(b&c);
+      var t2=(S0+mj)|0;
+      h=g; g=f; f=e; e=(d+t1)|0; d=c; c=b; b=a; a=(t1+t2)|0;
+    }
+    this.h[0]=(this.h[0]+a)|0; this.h[1]=(this.h[1]+b)|0; this.h[2]=(this.h[2]+c)|0; this.h[3]=(this.h[3]+d)|0;
+    this.h[4]=(this.h[4]+e)|0; this.h[5]=(this.h[5]+f)|0; this.h[6]=(this.h[6]+g)|0; this.h[7]=(this.h[7]+h)|0;
+  };
+  Sha.prototype.update=function(u8){
+    this.len+=u8.length;
+    var i=0;
+    if(this.n){
+      while(this.n<64 && i<u8.length) this.buf[this.n++]=u8[i++];
+      if(this.n<64) return;
+      this.block(this.buf); this.n=0;
+    }
+    for(; i+64<=u8.length; i+=64) this.block(u8.subarray(i,i+64));
+    while(i<u8.length) this.buf[this.n++]=u8[i++];
+  };
+  Sha.prototype.hex=function(){
+    var bits=this.len*8, pad=[0x80], i;
+    var tail=new Uint8Array(((this.n<56)?56-this.n:120-this.n));
+    tail.set(pad);
+    this.update(tail);
+    var lenb=new Uint8Array(8);
+    for(i=0;i<8;i++) lenb[i]=(bits/ Math.pow(2,8*(7-i))) & 255;
+    this.update(lenb);
+    var out='';
+    for(i=0;i<8;i++){ var v=this.h[i]; out+=('00000000'+(v>>>0).toString(16)).slice(-8); }
+    return out;
+  };
 
-  function fetchPart(url){
-    return fetch(url, {cache: 'no-store'}).then(function(r){
-      if (!r.ok) throw new Error('HTTP ' + r.status);
-      return r.blob();
+  function fetchPart(name){
+    return fetch(name + '?t=' + Date.now(), {cache:'no-store'}).then(function(r){
+      if(!r.ok) throw new Error('HTTP ' + r.status);
+      return r.arrayBuffer();
     });
   }
 
   function run(){
-    if (busy) return;
+    if(busy) return;
     busy = true;
     go.disabled = true;
     dl.hidden = true;
-    window.__apkDone = false;
-    say('بينزّل… (١ من ٢)');
+    var h = new Sha(), blob = new Blob([], {type:'application/vnd.android.package-archive'});
+    var got = 0, i = 0;
 
-    fetchPart(PARTS[0]).then(function(b0){
-      say('بينزّل… (٢ من ٢)');
-      return fetchPart(PARTS[1]).then(function(b1){ return [b0, b1]; });
-    }).then(function(pair){
-      say('بيجمّع الملف…');
-      var apk = new Blob(pair, {type: 'application/vnd.android.package-archive'});
-      window.__apkSize = apk.size;
-      if (apk.size !== SIZE) throw new Error('SIZE ' + apk.size);
-      return apk.arrayBuffer().then(function(buf){
-        return crypto.subtle.digest('SHA-256', buf).then(function(d){
-          return {apk: apk, hash: hex(d)};
-        });
+    function next(){
+      if(i >= PARTS.length) return done();
+      var name = PARTS[i];
+      say('بينزّل… ' + (i+1) + ' من ' + PARTS.length, '');
+      fetchPart(name).then(function(ab){
+        var u8 = new Uint8Array(ab);
+        h.update(u8);
+        got += u8.length;
+        blob = new Blob([blob, u8], {type:'application/vnd.android.package-archive'});
+        u8 = null; ab = null;
+        i++;
+        if(i < PARTS.length) say('بيجمّع الملف… ' + Math.round(got/SIZE*100) + '%', '');
+        setTimeout(next, 0);
+      }).catch(function(e){
+        busy = false; go.disabled = false;
+        go.textContent = 'جرّب تاني';
+        var m = String(e && e.message || e);
+        if(/quota|memory|allocat/i.test(m)) say('الموبايل مش قادر يجمّع الملف من كتر الذاكرة. اقفل تطبيقات تانية وجرّب تاني.', 'err');
+        else say('النت قطع أو حصلت مشكلة في التنزيل. اتأكد من الاتصال ودوس الزرار تاني.', 'err');
+        meta.textContent = m.slice(0, 120);
       });
-    }).then(function(res){
-      window.__apkHash = res.hash;
-      if (res.hash !== SHA){
-        throw new Error('HASH ' + res.hash);
+    }
+
+    function done(){
+      say('بيتأكد إن الملف سليم…', '');
+      var hex;
+      try { hex = h.hex(); } catch(e){ hex = ''; }
+      if(got !== SIZE || hex !== SHA){
+        busy = false; go.disabled = false; go.textContent = 'جرّب تاني';
+        say('الملف اللي اتجمّع مش مطابق للأصل، فمش هعرضه للتثبيت. جرّب تنزّله تاني.', 'err');
+        meta.textContent = 'got ' + got + ' / ' + SIZE;
+        return;
       }
-      var url = URL.createObjectURL(res.apk);
-      dl.href = url;
-      dl.download = 'maktabati-v26.apk';
-      go.hidden = true;
-      dl.hidden = false;
-      dl.textContent = 'جاهز، دوس تثبيت';
-      say('الملف جاهز على تليفونك، دوس الزرار اللي تحت عشان تثبته.', 'ok');
-      meta.innerHTML = '<span dir="ltr">' + SIZE + ' bytes · ' + SHA.slice(0, 16) + '…</span>';
-      window.__apkDone = true;
-      busy = false;
-    }).catch(function(err){
-      var m = String(err && err.message || err);
-      var msg;
-      if (m.indexOf('HASH') === 0 || m.indexOf('SIZE') === 0){
-        msg = 'الملف اللي اتجمّع مش مطابق للأصل، فمش هعرضه للتثبيت. جرّب تنزّله تاني.';
-      } else if (err && (err.name === 'RangeError' || /memory|allocat/i.test(m))){
-        msg = 'الموبايل مش قادر يجمّع الملف من كتر الذاكرة. اقفل تطبيقات تانية وجرّب تاني.';
-      } else {
-        msg = 'النت قطع أو حصلت مشكلة في التنزيل. اتأكد من الاتصال ودوس الزرار تاني.';
+      try {
+        dl.href = URL.createObjectURL(blob);
+        go.hidden = true;
+        dl.hidden = false;
+        say('الملف اتجمّع واتأكد إنه سليم. دوس الزرار اللي تحت عشان تثبّته.', 'ok');
+        meta.innerHTML = '<span dir="ltr">' + SIZE + ' bytes · ' + SHA.slice(0,16) + '…</span>';
+        window.__apkDone = true;
+      } catch(e){
+        say('الموبايل مش قادر يجهّز الملف للتثبيت من كتر الذاكرة. اقفل تطبيقات تانية وجرّب تاني.', 'err');
+        go.disabled = false; go.textContent = 'جرّب تاني';
       }
-      say(msg, 'err');
-      meta.textContent = m.slice(0, 120);
-      go.disabled = false;
-      go.textContent = 'جرّب تاني';
       busy = false;
-    });
+    }
+
+    say('بينزّل…', '');
+    next();
   }
 
   go.addEventListener('click', run);
