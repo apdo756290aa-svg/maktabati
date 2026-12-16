@@ -65,6 +65,9 @@ main.shelf{flex:1 1 auto;overflow-y:auto;padding:6px 16px 110px;min-height:0;-we
 #continue .cont .go{color:var(--gold);font-size:12.5px;font-weight:700;white-space:nowrap}
 
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:14px 12px}
+.ghead{grid-column:1/-1;display:flex;align-items:center;gap:8px;color:var(--muted);font-size:12.5px;margin:8px 2px 0}
+.ghead i{font-style:normal;background:var(--panel2);border-radius:999px;padding:1px 8px;font-size:11px;color:var(--fg)}
+.ghead:first-child{margin-top:2px}
 .book{position:relative}
 .cover{
   position:relative;aspect-ratio:3/4.3;border-radius:12px;overflow:hidden;padding:14px 12px;
@@ -73,10 +76,6 @@ main.shelf{flex:1 1 auto;overflow-y:auto;padding:6px 16px 110px;min-height:0;-we
   box-shadow:0 6px 18px rgba(0,0,0,.35), inset 0 0 0 1px rgba(255,255,255,.07);
 }
 .cover:after{content:"";position:absolute;inset-inline-start:0;top:0;bottom:0;width:7px;background:rgba(0,0,0,.22)}
-.cover .emblem{position:absolute;left:0;right:0;top:11%;display:grid;place-items:center;color:rgba(255,255,255,.93);pointer-events:none}
-.cover .emblem svg{width:64px;height:64px;filter:drop-shadow(0 3px 8px rgba(0,0,0,.4))}
-.cover .emblem svg .fill{fill:currentColor;stroke:none}
-.cover .emblem svg .thin{stroke-width:1.6;opacity:.4}
 .cover .ctitle{position:relative;z-index:1}
 .cover .covimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .cover .scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(0,0,0,.55) 62%,rgba(0,0,0,.88) 100%)}
@@ -215,7 +214,8 @@ main.shelf{flex:1 1 auto;overflow-y:auto;padding:6px 16px 110px;min-height:0;-we
         <input id="q" type="search" placeholder="دوّر على كتاب أو مؤلف…" autocomplete="off">
       </div>
       <nav class="tabs" id="tabs">
-        <button data-shelf="tech" class="on">برمجة وتكنولوجيا</button>
+        <button data-shelf="all" class="on">الكل</button>
+        <button data-shelf="tech">برمجة وتكنولوجيا</button>
         <button data-shelf="games">ألعاب وشطرنج وذاكرة</button>
         <button data-shelf="mine">كتبي</button>
       </nav>
@@ -323,11 +323,11 @@ https://github.com/nodeca/pako/blob/main/LICENSE
 const $ = s => document.querySelector(s);
 const el = (t, cls, html) => { const n = document.createElement(t); if (cls) n.className = cls; if (html != null) n.innerHTML = html; return n; };
 const LSKEY = 'maktabati-v1';
-const DEFAULT = { settings:{ fs:19, font:'serif', theme:'paper' }, progress:{}, mine:[], last:null, tab:'tech' };
+const DEFAULT = { settings:{ fs:19, font:'serif', theme:'paper' }, progress:{}, mine:[], last:null, tab:'all' };
 
 let S = loadState();
 let CATALOG = [];
-let VIEW = { shelf:'tech', q:'' };
+let VIEW = { shelf:'all', q:'' };
 
 function loadState(){
   try { const raw = localStorage.getItem(LSKEY); if (raw) { const o = JSON.parse(raw); return Object.assign({}, DEFAULT, o, { settings: Object.assign({}, DEFAULT.settings, o.settings||{}) }); } } catch(e){}
@@ -355,20 +355,36 @@ function progOf(id){ return S.progress[id] || null; }
 function fmtPages(b){ return b.fmt === 'pdf' && b.pages ? b.pages + ' صفحة' : (b.fmt === 'epub' ? 'كتاب إلكتروني' : ''); }
 
 /* ---------- library ---------- */
+const SHELFNAME = { all:'كل الكتب', tech:'برمجة وتكنولوجيا', games:'ألعاب وشطرنج وذاكرة', mine:'كتبي' };
+
 function renderShelf(){
   const grid = $('#grid'), empty = $('#empty');
   const q = VIEW.q.trim().toLowerCase();
-  let list = allBooks().filter(b => b.shelf === VIEW.shelf);
-  if (q) list = list.filter(b => (b.title+' '+(b.en||'')+' '+(b.author||'')).toLowerCase().includes(q));
+  const match = b => !q || (b.title + ' ' + (b.en || '') + ' ' + (b.author || '')).toLowerCase().includes(q);
+  const pool = allBooks().filter(match);
+  const list = VIEW.shelf === 'all' ? pool : pool.filter(b => b.shelf === VIEW.shelf);
   grid.innerHTML = '';
-  $('#shelfHead').innerHTML = '<b>' + ({tech:'برمجة وتكنولوجيا', games:'ألعاب وشطرنج وذاكرة', mine:'كتبي'})[VIEW.shelf] + '</b><span>' + list.length + ' كتاب</span>';
+  $('#shelfHead').innerHTML = '<b>' + SHELFNAME[VIEW.shelf] + '</b><span>' + list.length + ' كتاب</span>';
   empty.classList.toggle('hidden', list.length > 0);
   if (!list.length) {
     empty.innerHTML = VIEW.shelf === 'mine'
       ? 'لسه مضفتش كتب من عندك.<br>دوس «أضف كتاب» واختار أي EPUB أو PDF على تليفونك.'
-      : 'مفيش كتاب بالاسم ده في الرف ده.';
+      : (q ? 'مفيش كتاب بالاسم ده.' : 'الرف ده فاضي.');
   }
-  for (const b of list) grid.appendChild(card(b));
+  if (VIEW.shelf === 'all') {
+    const frag = document.createDocumentFragment();
+    for (const sh of ['tech', 'games', 'mine']) {
+      const group = list.filter(b => b.shelf === sh);
+      if (!group.length) continue;
+      frag.appendChild(el('div', 'ghead', '<span>' + SHELFNAME[sh] + '</span><i>' + group.length + '</i>'));
+      for (const b of group) frag.appendChild(card(b));
+    }
+    grid.appendChild(frag);
+  } else {
+    const frag = document.createDocumentFragment();
+    for (const b of list) frag.appendChild(card(b));
+    grid.appendChild(frag);
+  }
 
   // continue reading
   const cont = $('#continue'); cont.innerHTML = '';
@@ -397,8 +413,8 @@ function card(b){
     '<div class="cover'+(b.coverImage?' hasimg':'')+'" style="--c1:'+c1+';--c2:'+c2+'">' +
       '<span class="fmt">'+b.fmt.toUpperCase()+'</span>' +
       (b.coverImage
-        ? '<img class="covimg" src="'+esc(b.coverImage)+'" alt=""><div class="scrim"></div>'
-        : '<div class="emblem">'+(COVERS[b.cover]||COVERS.book)+'</div>') +
+        ? '<img class="covimg" loading="lazy" decoding="async" src="'+esc(b.coverImage)+'" alt=""><div class="scrim"></div>'
+        : '') +
       '<div class="ctitle"><h3>'+esc(b.title)+'</h3><div class="au">'+esc(b.author||'')+'</div></div>' +
       (p && p.pct ? '<span class="fin">'+p.pct+'%</span>' : '') +
     '</div>' +
@@ -410,23 +426,6 @@ function card(b){
   n.onclick = () => openBook(b.id);
   return n;
 }
-
-/* ---------- covers ---------- */
-const SVGO = '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">';
-const COVERS = {
-  python: SVGO + '<path d="M20 46c0-6 4-9 10-9h6c7 0 12-4 12-10s-5-10-12-10H24"/><path d="M20 46c0 5 3 8 8 8"/><circle cx="26" cy="12" r="3" class="fill"/><path d="M23 14l-6-3M23 10l-6 3" opacity=".8"/></svg>',
-  algebra: SVGO + '<path d="M12 14h40M12 50h40" opacity=".35"/><text x="32" y="43" text-anchor="middle" font-size="30" font-family="serif" fill="currentColor" stroke="none">س</text></svg>',
-  numbers: SVGO + '<text x="32" y="44" text-anchor="middle" font-size="26" font-family="serif" fill="currentColor" stroke="none">١٢٣</text></svg>',
-  eye: SVGO + '<path d="M6 32s10-14 26-14 26 14 26 14-10 14-26 14S6 32 6 32z"/><circle cx="32" cy="32" r="7"/><path d="M32 8v6M32 50v6M8 12l4 4M56 12l-4 4" opacity=".5"/></svg>',
-  abacus: SVGO + '<path d="M8 14h48M8 50h48"/><path d="M20 14v36M32 14v36M44 14v36"/><circle cx="20" cy="26" r="4" class="fill"/><circle cx="32" cy="38" r="4" class="fill"/><circle cx="44" cy="28" r="4" class="fill"/></svg>',
-  chess: SVGO + '<rect x="8" y="8" width="48" height="48" rx="3"/><path class="thin" d="M8 20h48M8 32h48M8 44h48M20 8v48M32 8v48M44 8v48"/><path class="fill" d="M27 45v-9h3l1-4h-3v-3h2.5v-3h3v3H36v3h-3l1 4h3v9z"/></svg>',
-  domino: SVGO + '<rect x="17" y="6" width="30" height="52" rx="7"/><path d="M17 32h30"/><circle cx="26" cy="19" r="3" class="fill"/><circle cx="38" cy="19" r="3" class="fill"/><circle cx="32" cy="45" r="3" class="fill"/></svg>',
-  brain: SVGO + '<path d="M32 14c-6-6-16-2-16 6-5 1-7 8-3 12-2 5 2 11 8 11 2 4 8 4 11 0z"/><path d="M32 14c6-6 16-2 16 6 5 1 7 8 3 12 2 5-2 11-8 11-2 4-8 4-11 0z"/><path class="thin" d="M32 20v26"/></svg>',
-  jester: SVGO + '<path d="M14 44c3-16 9-26 18-34 9 8 15 18 18 34z"/><circle cx="14" cy="48" r="3.5" class="fill"/><circle cx="32" cy="48" r="3.5" class="fill"/><circle cx="50" cy="48" r="3.5" class="fill"/></svg>',
-  book: SVGO + '<path d="M10 18c8-4 15-4 22 0 7-4 14-4 22 0v30c-8-4-15-4-22 0-7-4-14-4-22 0z"/><path d="M32 18v30"/></svg>',
-  sheet: SVGO + '<rect x="8" y="12" width="48" height="40" rx="3"/><path d="M8 26h48M8 38h48M24 12v40M40 12v40"/></svg>',
-  doc: SVGO + '<path d="M16 8h24l10 10v38H16z"/><path d="M40 8v10h10"/><path d="M24 30h20M24 38h20M24 46h12" opacity=".75"/></svg>'
-};
 
 /* ---------- sheets ---------- */
 function openSheet(id){
@@ -531,7 +530,12 @@ function syncTabs(){
 document.querySelectorAll('#tabs button').forEach(x => x.onclick = () => {
   VIEW.shelf = x.dataset.shelf; syncTabs(); renderShelf(); $('#shelf').scrollTop = 0;
 });
-$('#q').oninput = (e) => { VIEW.q = e.target.value; renderShelf(); };
+let qTimer = null;
+$('#q').oninput = (e) => {
+  const v = e.target.value;
+  clearTimeout(qTimer);
+  qTimer = setTimeout(() => { VIEW.q = v; renderShelf(); }, 120);
+};
 
 /* ---------- android back ---------- */
 window.__backPressed = function(){
@@ -950,7 +954,7 @@ window.addEventListener('unhandledrejection', e => { try { window.__errs.push('r
   try {
     CATALOG = {"version":1,"books":[{"id":"python-arabic","file":"books/python-arabic.pdf","fmt":"pdf","shelf":"tech","lang":"ar","cover":"python","title":"بايثون للجميع","en":"Python for Everybody — النسخة العربية","author":"تشارلز سيفيرنس، ترجمة إلكترونكس جو","lic":"CC BY-NC-SA 3.0","src":"https://www.py4e.com/translations/AR/ar/book_ar_2023_01_01.pdf","note":"تعلّم بايثون من الصفر: المتغيرات، الحلقات، الدوال، ثم التعامل مع البيانات والويب.","size":4724859,"pages":323},{"id":"al-jabr","file":"books/al-jabr.epub","fmt":"epub","shelf":"tech","lang":"ar","cover":"algebra","title":"الكتاب المختصر في حساب الجبر والمقابلة","en":"Al-Jabr wa al-Muqabala","author":"محمد بن موسى الخوارزمي","lic":"ملكية عامة","src":"https://ar.wikisource.org/wiki/الكتاب_المختصر_في_حساب_الجبر_والمقابلة","note":"أصل علم الجبر، من القرن الثالث الهجري.","size":259791,"pages":null},{"id":"manazir","file":"books/manazir.epub","fmt":"epub","shelf":"tech","lang":"ar","cover":"eye","title":"كتاب المناظر","en":"Kitab al-Manazir","author":"الحسن بن الهيثم","lic":"ملكية عامة","src":"https://ar.wikisource.org/wiki/كتاب_المناظر","note":"أشهر كتاب في علم البصريات، أساس الفيزياء التجريبية.","size":20583,"pages":null},{"id":"nuzha-hisab","file":"books/nuzha-hisab.epub","fmt":"epub","shelf":"tech","lang":"ar","cover":"abacus","title":"نزهة الألباب في علم الحساب","en":"Nuzhat al-Albab","author":"شهاب الدين ابن الهائم","lic":"ملكية عامة","src":"https://ar.wikisource.org/wiki/نزهة_الألباب_في_علم_الحساب","note":"الحساب العملي: الكسور والعمليات والمسائل.","size":25658,"pages":null},{"id":"khulasa-hisab","file":"books/khulasa-hisab.epub","fmt":"epub","shelf":"tech","lang":"ar","cover":"numbers","title":"خلاصة الحساب","en":"Khulasat al-Hisab","author":"بهاء الدين العاملي","lic":"ملكية عامة","src":"https://ar.wikisource.org/wiki/خلاصة_الحساب","note":"متن مختصر في الحساب والهندسة العملية.","size":110320,"pages":null},{"id":"shatranj","file":"books/shatranj.epub","fmt":"epub","shelf":"games","lang":"ar","cover":"chess","title":"الشطرنج: قواعده وتكتيكه","en":"Chess (Arabic Wikipedia articles)","author":"مقالات من ويكيبيديا العربية","lic":"CC BY-SA 4.0","src":"https://ar.wikipedia.org/wiki/شطرنج","note":"الشطرنج وقوانينه والتكتيك وقيمة القطع والافتتاحيات.","size":110688,"pages":null},{"id":"hamqa-mughaffalin","file":"books/hamqa-mughaffalin.epub","fmt":"epub","shelf":"games","lang":"ar","cover":"brain","title":"أخبار الحمقى والمغفلين","en":"Akhbar al-Hamqa wa al-Mughaffalin","author":"ابن الجوزي","lic":"ملكية عامة","src":"https://ar.wikisource.org/wiki/أخبار_الحمقى_والمغفلين","note":"طرائف ونوادر تحرّك الذهن وتعلّمك من أخطاء العقول.","size":126358,"pages":null},{"id":"kalila-wa-dimna","file":"books/kalila-wa-dimna.epub","fmt":"epub","shelf":"games","lang":"ar","cover":"book","title":"كليلة ودمنة","en":"Kalila wa Dimna","author":"عبد الله بن المقفع","lic":"ملكية عامة","src":"https://ar.wikisource.org/wiki/كليلة_ودمنة","note":"حكايات على ألسنة الحيوان، من أشهر كتب الحكمة العربية.","size":394980,"pages":null}]}.books;
   } catch(e){ CATALOG = []; }
-  VIEW.shelf = S.tab || 'tech';
+  VIEW.shelf = (S.tab && ['all','tech','games','mine'].indexOf(S.tab) >= 0) ? S.tab : 'all';
   syncTabs();
   renderShelf();
   window.__appReady = true;
