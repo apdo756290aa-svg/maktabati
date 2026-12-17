@@ -1,10 +1,10 @@
 {
-  "versionCode": 32,
-  "versionName": "2.32",
+  "versionCode": 33,
+  "versionName": "2.33",
   "url": "https://apdo756290aa-svg.github.io/maktabati/install.html",
-  "apk": "maktabati-v32.apk",
-  "size": 86456511,
-  "sha256": "5966fbec6b97f6f2413be3779cf39a06c911eb15f30d00da70be022a058e3d42",
+  "apk": "maktabati-v33.apk",
+  "size": 86392118,
+  "sha256": "f58a0e1200eb09a0c4536d6275146f62e4baa32b5634cbfe7f7279f4a26593a7",
   "date": "2026-12-17",
-  "note": "أغلفة حقيقية من مصادر مفتوحة: 22 كتاباً بغلافه المنشور، وأغلفة القرآن على صورة صفحة مصحف"
+  "note": "أغلفة مصمّمة لكل كتاب مله غلاف منشور: تكوين ورمز وعنوان"
 }
