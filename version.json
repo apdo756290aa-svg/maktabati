@@ -1,10 +1,10 @@
 {
-  "versionCode": 29,
-  "versionName": "2.29",
+  "versionCode": 30,
+  "versionName": "2.30",
   "url": "https://apdo756290aa-svg.github.io/maktabati/install.html",
-  "apk": "maktabati-v29.apk",
-  "size": 80244814,
-  "sha256": "4aa717d96b1c2bb1b19c496006c53f29ffaa63bd6c3d2879c28be934e4ce6067",
+  "apk": "maktabati-v30.apk",
+  "size": 85821104,
+  "sha256": "8cde098083ae0ec24655566fe263e284b3cc8062e38039d702c4489e30a455d4",
   "date": "2026-12-17",
-  "note": "إصلاح: الكتب كانت بتظهر فاضية بعد التثبيت"
+  "note": "أقسام جديدة: القرآن ٣٠ جزء، إسلاميات، حكايات نبوية، تاريخ، فلسفة، طب"
 }
