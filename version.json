@@ -1,10 +1,10 @@
 {
-  "versionCode": 30,
-  "versionName": "2.30",
+  "versionCode": 31,
+  "versionName": "2.31",
   "url": "https://apdo756290aa-svg.github.io/maktabati/install.html",
-  "apk": "maktabati-v30.apk",
-  "size": 85821104,
-  "sha256": "8cde098083ae0ec24655566fe263e284b3cc8062e38039d702c4489e30a455d4",
+  "apk": "maktabati-v31.apk",
+  "size": 86297696,
+  "sha256": "3850227866ff8cbcbd18baaa67e66dbd6c8ddf09759411862211e5a8fa0e29a7",
   "date": "2026-12-17",
-  "note": "أقسام جديدة: القرآن ٣٠ جزء، إسلاميات، حكايات نبوية، تاريخ، فلسفة، طب"
+  "note": "أغلفة لكل كتاب، والكامل في التاريخ لابن الأثير"
 }
