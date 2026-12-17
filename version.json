@@ -1,10 +1,10 @@
 {
-  "versionCode": 36,
-  "versionName": "2.36",
+  "versionCode": 37,
+  "versionName": "2.37",
   "url": "https://apdo756290aa-svg.github.io/maktabati/install.html",
-  "apk": "maktabati-v36b.apk",
-  "size": 92060644,
-  "sha256": "7eb9d57fc2b81f4f2d525c467517d35b5000e6a98406fe1d3254960b2d1bc504",
+  "apk": "maktabati-v37.apk",
+  "size": 92060717,
+  "sha256": "1adc04e4bb4572481a99ab8cbe35a6e4ad6b521e704e3bbfc30f3caf8eab1e1f",
   "date": "2026-12-17",
-  "note": "ألف ليلة وليلة كاملة + شيرلوك وموبي ديك ودوريان جراي ورحلة لمركز الأرض و3 قصص لافكرافت"
+  "note": "إصلاح عناوين «تابع القراءة»: سطرين وellipsis جوه الكارت"
 }
