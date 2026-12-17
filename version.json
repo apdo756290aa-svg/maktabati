@@ -1,10 +1,10 @@
 {
-  "versionCode": 37,
-  "versionName": "2.37",
+  "versionCode": 38,
+  "versionName": "2.38",
   "url": "https://apdo756290aa-svg.github.io/maktabati/install.html",
-  "apk": "maktabati-v37.apk",
-  "size": 92060717,
-  "sha256": "1adc04e4bb4572481a99ab8cbe35a6e4ad6b521e704e3bbfc30f3caf8eab1e1f",
+  "apk": "maktabati-v38.apk",
+  "size": 92413228,
+  "sha256": "57ec6f38a2a4062fead39462e7002226f10628beaae587de543118abe676c3af",
   "date": "2026-12-17",
-  "note": "إصلاح عناوين «تابع القراءة»: سطرين وellipsis جوه الكارت"
+  "note": "عناوين «تابع القراءة» سطرين وellipsis · رف القرآن يعدّ ٣٠ جزء"
 }
