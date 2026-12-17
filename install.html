@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0d1117">
-<title>تنزيل تطبيق مكتبتي 2.28</title>
+<title>تنزيل تطبيق مكتبتي 2.29</title>
 <style>
   :root{--gold:#e2b04a;--navy:#0d1117;--panel:#161c26;--panel2:#1d2530;--line:#2a3340;--fg:#f2ede2;--muted:#9aa3b0;--ok:#7fd6a0;--err:#ffb4a8}
   *{box-sizing:border-box}
@@ -54,7 +54,7 @@
   </div>
 
   <div class="chips">
-    <div class="chip">النسخة <b>2.28</b></div>
+    <div class="chip">النسخة <b>2.29</b></div>
     <div class="chip"><b>40</b> كتاب</div>
     <div class="chip"><b>76.5</b> ميجا</div>
     <div class="chip">أندرويد <b>5.0</b> وأحدث</div>
@@ -66,17 +66,17 @@
   </div>
 
   <div class="note">
-    <b>اقرا ده الأول:</b> النسخة 2.28 اتعملت بمفتاح توقيع جديد، فالتليفون مش هيقبلها فوق النسخة القديمة.
-    لازم تمسح التطبيق القديم الأول: الإعدادات ← التطبيقات ← مكتبتي ← إزالة، وبعد كده تثبّت النسخة دي.
-    اللي هيتأثر بالمسح: مكان وقوفك في الكتب، وإعدادات القراءة، والكتب اللي ضفتها بنفسك من تليفونك (هتضيفها تاني من زرار «أضف كتاب»).
-    الكتب الأربعين اللي جوه التطبيق مش بتتأثر، لأنها جواه.
+    <b>لو لسه على نسخة 2.27 أو أقدم:</b> النسخ الجديدة اتعملت بمفتاح توقيع جديد، فالتليفون مش هيقبلها فوق القديمة.
+    امسح التطبيق القديم الأول (الإعدادات ← التطبيقات ← مكتبتي ← إزالة) وبعدين ثبّت النسخة دي.
+    اللي هيتأثر بالمسح: مكان وقوفك في الكتب، وإعدادات القراءة، والكتب اللي ضفتها بنفسك.
+    أما لو عندك 2.28 أو 2.29، النسخة دي بتتثبت فوقها عادي من غير مسح.
   </div>
 
   <div class="card">
     <div class="state" id="st">دوس الزرار اللي تحت، والتطبيق هينزل على تليفونك.</div>
     <div class="bar" id="bar" hidden><i id="barfill"></i></div>
-    <button id="go">نزّل النسخة 2.28</button>
-    <a class="btn" id="dl" hidden download="maktabati-v28.apk">اتنزّل — دوس تثبيت</a>
+    <button id="go">نزّل النسخة 2.29</button>
+    <a class="btn" id="dl" hidden download="maktabati-v29.apk">اتنزّل — دوس تثبيت</a>
     <p class="hint">الملف بيتحمّل على أجزاء، وبيتجمع ويتأكد إنه سليم بالهاش قبل ما يتعرض للتثبيت. لو أي جزء ناقص، التطبيق مش هيتعرض للتثبيت.</p>
     <p class="meta" id="meta"></p>
   </div>
@@ -85,10 +85,10 @@
 <script>
 (function(){
   'use strict';
-  var PARTS = ['maktabati-v28.part0','maktabati-v28.part1','maktabati-v28.part2',
-               'maktabati-v28.part3','maktabati-v28.part4'];
-  var SIZE  = 80244302;
-  var SHA   = '63cb402bc945ca2f2acd9c3067902ed35ccaa8326667de8427e71afe274c23ba';
+  var PARTS = ['maktabati-v29.part0','maktabati-v29.part1','maktabati-v29.part2',
+               'maktabati-v29.part3','maktabati-v29.part4'];
+  var SIZE  = 80244814;
+  var SHA   = '4aa717d96b1c2bb1b19c496006c53f29ffaa63bd6c3d2879c28be934e4ce6067';
   var st = document.getElementById('st'), go = document.getElementById('go'),
       dl = document.getElementById('dl'), meta = document.getElementById('meta'),
       bar = document.getElementById('bar'), barfill = document.getElementById('barfill');
