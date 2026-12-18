@@ -7,5 +7,16 @@
   "sha256": "b1249b4fbc4931f2a219c3a570a3a6c31c96559e7963de692abe3e7d42f526f3",
   "date": "2026-12-18",
   "note": "20 كتاب جديد: 12 تراث عربي + 8 كلاسيكي إنجليزي — 236 كتاب",
-  "books": 236
+  "books": 236,
+  "parts": [
+    "maktabati-v46.part0",
+    "maktabati-v46.part1",
+    "maktabati-v46.part2",
+    "maktabati-v46.part3",
+    "maktabati-v46.part4",
+    "maktabati-v46.part5",
+    "maktabati-v46.part6",
+    "maktabati-v46.part7",
+    "maktabati-v46.part8"
+  ]
 }
