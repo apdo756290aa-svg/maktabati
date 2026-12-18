@@ -1,22 +1,22 @@
 {
-  "versionCode": 46,
-  "versionName": "2.46",
+  "versionCode": 47,
+  "versionName": "2.47",
   "url": "https://apdo756290aa-svg.github.io/maktabati/install.html",
-  "apk": "maktabati-v46.apk",
-  "size": 171338000,
-  "sha256": "b1249b4fbc4931f2a219c3a570a3a6c31c96559e7963de692abe3e7d42f526f3",
+  "apk": "maktabati-v47.apk",
+  "size": 174874230,
+  "sha256": "c0089f2981cebe87f0d741cfaf5b76027ba8f6c6b3cb0cb04f27a109de65a978",
   "date": "2026-12-18",
-  "note": "20 كتاب جديد: 12 تراث عربي + 8 كلاسيكي إنجليزي — 236 كتاب",
-  "books": 236,
+  "note": "16 كتاب جديد: 8 تراث عربي + 8 كلاسيكي إنجليزي — 252 كتاب",
+  "books": 252,
   "parts": [
-    "maktabati-v46.part0",
-    "maktabati-v46.part1",
-    "maktabati-v46.part2",
-    "maktabati-v46.part3",
-    "maktabati-v46.part4",
-    "maktabati-v46.part5",
-    "maktabati-v46.part6",
-    "maktabati-v46.part7",
-    "maktabati-v46.part8"
+    "maktabati-v47.part0",
+    "maktabati-v47.part1",
+    "maktabati-v47.part2",
+    "maktabati-v47.part3",
+    "maktabati-v47.part4",
+    "maktabati-v47.part5",
+    "maktabati-v47.part6",
+    "maktabati-v47.part7",
+    "maktabati-v47.part8"
   ]
 }
