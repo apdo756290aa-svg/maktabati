@@ -8,16 +8,5 @@
   "date": "2026-12-18",
   "note": "14 كتاب جديد: 3 تراث عربي + 11 كلاسيكي إنجليزي — 316 كتاب",
   "books": 316,
-  "parts": [
-    "maktabati-v51.part0",
-    "maktabati-v51.part1",
-    "maktabati-v51.part2",
-    "maktabati-v51.part3",
-    "maktabati-v51.part4",
-    "maktabati-v51.part5",
-    "maktabati-v51.part6",
-    "maktabati-v51.part7",
-    "maktabati-v51.part8",
-    "maktabati-v51.part9"
-  ]
+  "apkUrl": "https://github.com/apdo756290aa-svg/maktabati/releases/download/v51/maktabati-v51.apk"
 }
