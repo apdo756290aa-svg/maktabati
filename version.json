@@ -1,10 +1,10 @@
 {
-  "versionCode": 39,
-  "versionName": "2.39",
+  "versionCode": 40,
+  "versionName": "2.40",
   "url": "https://apdo756290aa-svg.github.io/maktabati/install.html",
-  "apk": "maktabati-v39.apk",
-  "size": 97728455,
-  "sha256": "1b56a64cd87b2e69d5c77518b2196a2445621034c4d7f00b7ad5d193a5420e1e",
+  "apk": "maktabati-v40.apk",
+  "size": 119241302,
+  "sha256": "0005012de9e10400ef967af8dedc0b289d77d5b4107462c02cfcd4b532ba15f4",
   "date": "2026-12-18",
-  "note": "20 كتاب جديد: 8 تراث عربي + 12 كلاسيكي إنجليزي — 116 كتاب"
+  "note": "20 كتاب جديد: 12 تراث عربي + 8 كلاسيكي إنجليزي — 136 كتاب، وضبط أسطر النصوص الإنجليزية"
 }
