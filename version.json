@@ -1,12 +1,12 @@
 {
-  "versionCode": 51,
-  "versionName": "2.51",
+  "versionCode": 52,
+  "versionName": "2.52",
   "url": "https://apdo756290aa-svg.github.io/maktabati/install.html",
-  "apk": "maktabati-v51.apk",
-  "size": 194764565,
-  "sha256": "2dae61f0c8b7e86ae66c1ba874d8a94175d845a380bd6e6cd6803514cf2a71fd",
+  "apk": "maktabati-v52.apk",
+  "size": 194900554,
+  "sha256": "8709be328a8bbfe2ebe8d800998abe7c9a27504aa63163ba8d40394e910ad0df",
   "date": "2026-12-18",
-  "note": "14 كتاب جديد: 3 تراث عربي + 11 كلاسيكي إنجليزي — 316 كتاب",
-  "books": 316,
-  "apkUrl": "https://drive.usercontent.google.com/download?id=1W-Db7hsq_Jd9kyB6zHpdi9-4XoreUT5R&export=download&confirm=t"
+  "note": "٣ كتب جديدة في التقنية: دليل توصيل كابلات الكمبيوتر، الكمبيوتر من جوه (للمبتدئ)، وكتاب تركيب الكمبيوتر — ٣١٩ كتاب",
+  "books": 319,
+  "apkUrl": "https://drive.usercontent.google.com/download?id=1TBofUtxEO0Pm_LWQL3cXSUs7UIMamuw9&export=download&confirm=t"
 }
