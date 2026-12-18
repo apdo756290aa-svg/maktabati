@@ -1,12 +1,12 @@
 {
-  "versionCode": 53,
-  "versionName": "2.53",
+  "versionCode": 54,
+  "versionName": "2.54",
   "url": "https://apdo756290aa-svg.github.io/maktabati/install.html",
-  "apk": "maktabati-v53.apk",
-  "size": 205980589,
-  "sha256": "206c147338d71dc9950e7babe112a2f9e0ebb69af2e5cec501b178e1d5a0fc68",
-  "date": "2026-12-18",
-  "note": "٦٠ كتاب جديد من الكلاسيكيات: روايات وفلسفة وتاريخ — ٣٧٩ كتاب",
-  "books": 379,
-  "apkUrl": "https://drive.usercontent.google.com/download?id=1XSmj3vGGZ9iRFz55YN2Ytkl-YFrN1QSB&export=download&confirm=t"
+  "apk": "maktabati-v54.apk",
+  "size": 206056276,
+  "sha256": "69324bcbc2d63f98fe8d11d6bba15cc0092ef46646a1da468f1de0c4d8a6360c",
+  "date": "2026-12-19",
+  "note": "٤ كتب تقنية جديدة بالعربي: الأمان على الإنترنت، البريد الإلكتروني، الواي فاي في البيت، وويندوز من الصفر — ٣٨٣ كتاب",
+  "books": 383,
+  "apkUrl": "https://drive.usercontent.google.com/download?id=1SCQSKUL2timC51NWnWkxglXfZ6oPUesy&export=download&confirm=t"
 }
