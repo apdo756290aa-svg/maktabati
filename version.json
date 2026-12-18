@@ -1,10 +1,11 @@
 {
-  "versionCode": 45,
-  "versionName": "2.45",
+  "versionCode": 46,
+  "versionName": "2.46",
   "url": "https://apdo756290aa-svg.github.io/maktabati/install.html",
-  "apk": "maktabati-v45.apk",
-  "size": 162139647,
-  "sha256": "884ea0ce63f93b0f21eb48e2bf93675b1e3edc7f793b93e53d0505d82981520b",
+  "apk": "maktabati-v46.apk",
+  "size": 171338000,
+  "sha256": "b1249b4fbc4931f2a219c3a570a3a6c31c96559e7963de692abe3e7d42f526f3",
   "date": "2026-12-18",
-  "note": "20 كتاب جديد: 12 تراث عربي + 8 كلاسيكي إنجليزي — 216 كتاب"
+  "note": "20 كتاب جديد: 12 تراث عربي + 8 كلاسيكي إنجليزي — 236 كتاب",
+  "books": 236
 }
