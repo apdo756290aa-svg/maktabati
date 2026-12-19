@@ -1,12 +1,12 @@
 {
-  "versionCode": 57,
-  "versionName": "2.57",
+  "versionCode": 58,
+  "versionName": "2.58",
   "url": "https://apdo756290aa-svg.github.io/maktabati/install.html",
-  "apk": "maktabati-v57.apk",
-  "size": 207410530,
-  "sha256": "4953c0edecec50e00185c9fd7528c2a2287411435188f3ea3062e55526f036a1",
+  "apk": "maktabati-v58.apk",
+  "size": 207411006,
+  "sha256": "99d05e594013e2aa85b5da63c2bdf0046a3f4aaa3b8bbcba8394e23d797a5083",
   "date": "2026-12-19",
-  "note": "كل كتبنا التقنية بقى فيها رسومات: ٢٢ رسمًا في ٩ كتب — ٣٨٦ كتاب",
+  "note": "قائمة الأقسام: زر «كل الأقسام»، ترتيب بالأكبر، زر إغلاق وسحب للإغلاق، وشبكة مظبوطة — ٣٨٦ كتاب",
   "books": 386,
-  "apkUrl": "https://drive.usercontent.google.com/download?id=1IpoBxWQDyUrLEGbhiVu_OWriCM-rixpo&export=download&confirm=t"
+  "apkUrl": "https://drive.usercontent.google.com/download?id=1-nq2DoqC39uCAJOwQXPn2ZYcbRYLXYb4&export=download&confirm=t"
 }
