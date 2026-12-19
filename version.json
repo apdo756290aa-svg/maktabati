@@ -1,12 +1,12 @@
 {
-  "versionCode": 58,
-  "versionName": "2.58",
+  "versionCode": 60,
+  "versionName": "2.60",
   "url": "https://apdo756290aa-svg.github.io/maktabati/install.html",
-  "apk": "maktabati-v58.apk",
-  "size": 207411006,
-  "sha256": "99d05e594013e2aa85b5da63c2bdf0046a3f4aaa3b8bbcba8394e23d797a5083",
+  "apk": "maktabati-v60.apk",
+  "size": 207452164,
+  "sha256": "23664ce31a02988da13b3189b773a45f75efb1176b90c7b8bccd17d791960124",
   "date": "2026-12-19",
-  "note": "قائمة الأقسام: زر «كل الأقسام»، ترتيب بالأكبر، زر إغلاق وسحب للإغلاق، وشبكة مظبوطة — ٣٨٦ كتاب",
-  "books": 386,
-  "apkUrl": "https://drive.usercontent.google.com/download?id=1-nq2DoqC39uCAJOwQXPn2ZYcbRYLXYb4&export=download&confirm=t"
+  "note": "كتاب جديد «فضيحة في بوهيميا» ترجمة عربية كاملة + قسم «روايات بوليسية» + صفحة حقوق في كتبنا + البحث بالأسماء العربية — ٣٨٧ كتاب",
+  "books": 387,
+  "apkUrl": "https://drive.usercontent.google.com/download?id=1v7kw2oeXeCSVBy8rqilX9G_YTI7zahEX&export=download&confirm=t"
 }
