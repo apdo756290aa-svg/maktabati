@@ -96,6 +96,12 @@ button#go:disabled{opacity:.55}
   <div class="state" id="st">دوس الزرار اللي تحت، والتطبيق هينزل على تليفونك.</div>
   <a class="btn" id="dl" href="https://github.com/apdo756290aa-svg/maktabati/releases/download/v2.65/maktabati-v65.apk" download="maktabati-v65.apk">نزّل التطبيق</a>
   <p class="hint">ملف واحد، تنزيل بضغطة واحدة. لما يخلص افتحه من إشعارات التنزيل ودوس تثبيت.</p>
+  <p class="hint" style="margin-top:16px">لو الزرار مش بينزّل الملف على طول وفتح صفحة جيت هاب بدل التنزيل، جرّب من هنا:</p>
+  <p style="margin:8px 0 0;font-size:13.5px;line-height:1.9">
+    <a id="dl2" href="https://github.com/apdo756290aa-svg/maktabati/releases/latest/download/maktabati-v65.apk" download="maktabati-v65.apk" style="color:var(--gold2);text-decoration:underline">تحميل مباشر — مسار تاني</a>
+    &nbsp;·&nbsp;
+    <a id="dl3" href="https://github.com/apdo756290aa-svg/maktabati/releases/tag/v2.65" style="color:var(--gold2);text-decoration:underline">صفحة الإصدار (تنزّل الملف من هناك)</a>
+  </p>
   <p class="meta" id="meta"></p>
 </div>
 
@@ -123,7 +129,13 @@ button#go:disabled{opacity:.55}
     document.getElementById('vSize').textContent = size ? ar((size/1048576).toFixed(1)) + ' ميجا' : '—';
     document.getElementById('vNote').textContent = v.note || '';
     document.getElementById('stats').classList.remove('loading');
-    if(v.apkUrl){ dl.href = v.apkUrl; }
+    if(v.apkUrl){
+      dl.href = v.apkUrl;
+      var d2 = document.getElementById('dl2'), d3 = document.getElementById('dl3');
+      if(d2){ d2.href = v.apkUrl.replace('/releases/download/','/releases/latest/download/'); d2.download = v.apk || d2.download; }
+      var tag = (String(v.apkUrl).split('/releases/download/')[1] || '').split('/')[0];
+      if(d3 && tag){ d3.href = 'https://github.com/apdo756290aa-svg/maktabati/releases/tag/' + tag; }
+    }
     dl.download = v.apk || 'maktabati.apk';
     dl.textContent = 'نزّل النسخة ' + ar(v.versionName || '');
     meta.innerHTML = '<span dir="ltr">' + size + ' bytes · SHA-256 ' + (v.sha256 || '').slice(0,16) + '… · ' + (v.date || '') + '</span>';
