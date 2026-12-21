@@ -132,9 +132,10 @@ button#go:disabled{opacity:.55}
     if(v.apkUrl){
       dl.href = v.apkUrl;
       var d2 = document.getElementById('dl2'), d3 = document.getElementById('dl3');
-      if(d2){ d2.href = v.apkUrl.replace('/releases/download/','/releases/latest/download/'); d2.download = v.apk || d2.download; }
-      var tag = (String(v.apkUrl).split('/releases/download/')[1] || '').split('/')[0];
-      if(d3 && tag){ d3.href = 'https://github.com/apdo756290aa-svg/maktabati/releases/tag/' + tag; }
+      var u = String(v.apkUrl), base = u.split('/releases/download/')[0], rest = (u.split('/releases/download/')[1] || '');
+      var tag = rest.split('/')[0], fname = rest.split('/').pop() || (v.apk || 'maktabati.apk');
+      if(d2){ d2.href = base + '/releases/latest/download/' + fname; d2.download = v.apk || fname; }
+      if(d3 && tag){ d3.href = base + '/releases/tag/' + tag; }
     }
     dl.download = v.apk || 'maktabati.apk';
     dl.textContent = 'نزّل النسخة ' + ar(v.versionName || '');
