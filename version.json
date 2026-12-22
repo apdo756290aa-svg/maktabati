@@ -1,12 +1,13 @@
 {
-  "versionCode": 65,
-  "versionName": "2.65",
-  "url": "https://apdo756290aa-svg.github.io/maktabati/install.html",
-  "apk": "maktabati-v65.apk",
-  "size": 249995579,
-  "sha256": "4c961816ced0f6af7d45dcfbf4dcffda397036871d1f861f2a500fb5c2920545",
-  "date": "2026-12-21",
-  "note": "سبعة كتب جديدة: شرلوك هولمز كاملًا — روايتان وخمس مجموعات قصص، ترجمة عربية كاملة برسوم الطبعات الأصلية — ٣٩٦ كتاب",
-  "books": 396,
-  "apkUrl": "https://github.com/apdo756290aa-svg/maktabati/releases/download/v2.65/maktabati-v65.apk"
+ "versionCode": 66,
+ "versionName": "2.66",
+ "url": "https://apdo756290aa-svg.github.io/maktabati/install.html",
+ "apk": "maktabati-v2.66.apk",
+ "size": 253317889,
+ "sha256": "767dc60e7ecbdba96af282129726f48d6cf3d2252c403b4ed52e77c8590aecfb",
+ "date": "2026-12-22",
+ "note": "اثنا عشر كتابًا جديدًا في «روايات بوليسية»: حجر القمر، المرأة في الأبيض، قضية لوروج، مسيو لوكو (جزآن)، قضية ليفنوورث، الغرفة الصفراء، شبح الأوبرا، براءة الأب براون، المغامرات العجيبة لأرسين لوبين، جيكل وهايد، وقصص بو البوليسية — كلها ترجمة عربية كاملة — ٤٠٨ كتب",
+ "books": 408,
+ "parts": 11,
+ "partBytes": 25165824
 }
