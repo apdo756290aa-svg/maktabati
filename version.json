@@ -1,12 +1,12 @@
 {
- "versionCode": 66,
- "versionName": "2.66",
+ "versionCode": 67,
+ "versionName": "2.67",
  "url": "https://apdo756290aa-svg.github.io/maktabati/install.html",
- "apk": "maktabati-v2.66.apk",
- "size": 253317889,
- "sha256": "767dc60e7ecbdba96af282129726f48d6cf3d2252c403b4ed52e77c8590aecfb",
- "date": "2026-12-22",
- "note": "اثنا عشر كتابًا جديدًا في «روايات بوليسية»: حجر القمر، المرأة في الأبيض، قضية لوروج، مسيو لوكو (جزآن)، قضية ليفنوورث، الغرفة الصفراء، شبح الأوبرا، براءة الأب براون، المغامرات العجيبة لأرسين لوبين، جيكل وهايد، وقصص بو البوليسية — كلها ترجمة عربية كاملة — ٤٠٨ كتب",
- "books": 408,
- "apkUrl": "https://github.com/apdo756290aa-svg/maktabati/releases/download/v2.66/maktabati-v66.apk"
+ "apk": "maktabati-v2.67.apk",
+ "size": 255545387,
+ "sha256": "ede0281d3180221ff14f870e37faa5d1e3e158c6cde83fda054b795c616421de",
+ "date": "2026-12-23",
+ "note": "القانون في الطب بخمسة كتب كاملة، ومعاه حي بن يقظان ورسالة الغفران (جزآن)، وترجمة تلقائية في القارئ — ٤١٥ كتابًا",
+ "books": 415,
+ "apkUrl": "https://github.com/apdo756290aa-svg/maktabati/releases/download/v2.67/maktabati-v67.apk"
 }
