@@ -1,12 +1,12 @@
 {
- "versionCode": 68,
- "versionName": "2.68",
+ "versionCode": 69,
+ "versionName": "2.69",
  "url": "https://apdo756290aa-svg.github.io/maktabati/install.html",
- "apk": "maktabati-v2.68.apk",
- "size": 255549957,
- "sha256": "31a271f2cebebc5ee3da3c43447cb11a83fbbcc33b4dd82ca1f0f4e4871af4f2",
+ "apk": "maktabati-v2.69.apk",
+ "size": 255552242,
+ "sha256": "87502efdca6f03d9f1bd5cda8b8e76e55a3df76213d0293c91e6e6b27af4422c",
  "date": "2026-12-23",
- "note": "ترجمة فورية بزرار «عربي» واضح في القارئ، وزرار «اسمع» بيقرا الكتاب بصوت (سرعة ووقفة)، وأغلفة الكتب ظاهرة في المكتبة — ٤١٥ كتابًا",
+ "note": "محرك الترجمة اتظبط لكل الكتب: تصليح OCR الأول، عربي مصري طبيعي، قاموس مصطلحات لكتب الخدع، مفيش إضافات — ٤١٥ كتابًا",
  "books": 415,
- "apkUrl": "https://github.com/apdo756290aa-svg/maktabati/releases/download/v2.68/maktabati-v68.apk"
+ "apkUrl": "https://github.com/apdo756290aa-svg/maktabati/releases/download/v2.69/maktabati-v69.apk"
 }
