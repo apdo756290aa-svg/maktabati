@@ -1,12 +1,12 @@
 {
- "versionCode": 67,
- "versionName": "2.67",
+ "versionCode": 68,
+ "versionName": "2.68",
  "url": "https://apdo756290aa-svg.github.io/maktabati/install.html",
- "apk": "maktabati-v2.67.apk",
- "size": 255545387,
- "sha256": "ede0281d3180221ff14f870e37faa5d1e3e158c6cde83fda054b795c616421de",
+ "apk": "maktabati-v2.68.apk",
+ "size": 255549957,
+ "sha256": "31a271f2cebebc5ee3da3c43447cb11a83fbbcc33b4dd82ca1f0f4e4871af4f2",
  "date": "2026-12-23",
- "note": "القانون في الطب بخمسة كتب كاملة، ومعاه حي بن يقظان ورسالة الغفران (جزآن)، وترجمة تلقائية في القارئ — ٤١٥ كتابًا",
+ "note": "ترجمة فورية بزرار «عربي» واضح في القارئ، وزرار «اسمع» بيقرا الكتاب بصوت (سرعة ووقفة)، وأغلفة الكتب ظاهرة في المكتبة — ٤١٥ كتابًا",
  "books": 415,
- "apkUrl": "https://github.com/apdo756290aa-svg/maktabati/releases/download/v2.67/maktabati-v67.apk"
+ "apkUrl": "https://github.com/apdo756290aa-svg/maktabati/releases/download/v2.68/maktabati-v68.apk"
 }
