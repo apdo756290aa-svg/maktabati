@@ -1,12 +1,12 @@
 {
- "versionCode": 69,
- "versionName": "2.69",
+ "versionCode": 72,
+ "versionName": "2.71",
  "url": "https://apdo756290aa-svg.github.io/maktabati/install.html",
- "apk": "maktabati-v2.69.apk",
- "size": 255552242,
- "sha256": "87502efdca6f03d9f1bd5cda8b8e76e55a3df76213d0293c91e6e6b27af4422c",
- "date": "2026-12-23",
- "note": "محرك الترجمة اتظبط لكل الكتب: تصليح OCR الأول، عربي مصري طبيعي، قاموس مصطلحات لكتب الخدع، مفيش إضافات — ٤١٥ كتابًا",
- "books": 415,
- "apkUrl": "https://github.com/apdo756290aa-svg/maktabati/releases/download/v2.69/maktabati-v69.apk"
+ "apk": "maktabati-v2.71.apk",
+ "size": 23224910,
+ "sha256": "73f7d4b534dc855e48f32b677a525fc14b80a35ac553e48ff78cd43aa258db14",
+ "date": "2026-12-24",
+ "note": "تطبيق أخف بكتير: الكتب تتنزّل عند فتحها وتفضل على تليفونك — القرآن و٦ كتب مشهورة جوه التطبيق من الأول",
+ "books": 405,
+ "apkUrl": "https://drive.google.com/uc?export=download&id=11udiH2DGPZbMZ0W5aeq9pGdWZQxEPHn8"
 }
