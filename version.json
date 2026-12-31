@@ -1,13 +1,13 @@
 {
- "versionCode": 73,
- "versionName": "2.72",
+ "versionCode": 74,
+ "versionName": "2.73",
  "url": "https://apdo756290aa-svg.github.io/maktabati/install.html",
- "apk": "maktabati-v2.72.apk",
- "size": 23228230,
- "sha256": "9fa3c3eaf9ab18e7efe16c3f9c8c71fb0e7e9657c15db8aca47de970890b6bcd",
+ "apk": "maktabati-v2.73.apk",
+ "size": 23876258,
+ "sha256": "388e2ced28c9964af296eee43f5ec225841c9f0d20ce4863f3895a820569de1c",
  "date": "2026-12-31",
- "note": "كل كتاب بقى مكتوب عليه عدد صفحاته، وفي آخر كل كتاب صفحة حقوق بالمؤلف والطبعة والترخيص والمصدر",
- "books": 405,
- "apkUrl": "https://github.com/apdo756290aa-svg/maktabati/releases/latest/download/maktabati-v2.72.apk",
- "apkView": "https://github.com/apdo756290aa-svg/maktabati/releases/tag/v2.72"
+ "note": "قسمان جديدان: فنون السيف (١٠ كتب) وفنون قتالية (٨ كتب) — والمكتبة ٤٢٣ كتاب",
+ "books": 423,
+ "apkUrl": "https://github.com/apdo756290aa-svg/maktabati/releases/latest/download/maktabati-v2.73.apk",
+ "apkView": "https://github.com/apdo756290aa-svg/maktabati/releases/tag/v2.73"
 }
